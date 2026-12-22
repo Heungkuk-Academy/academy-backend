@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 
+    <!-- 시각 레벨 [요청 ID] [사용자] 로거 - 메시지 (값이 없으면 "-")
+         날짜는 맨 앞에 둔다: Alloy 가 날짜로 시작하는 줄을 새 로그로 인식한다 -->
     <property name="LOG_PATTERN"
-              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{40} - %msg%n"/>
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:--}] [%X{userId:--}] %logger{40} - %msg%n"/>
 
     <!-- 콘솔 -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

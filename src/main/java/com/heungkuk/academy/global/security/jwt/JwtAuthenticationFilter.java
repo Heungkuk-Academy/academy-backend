@@ -6,6 +6,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.MDC;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
@@ -40,6 +41,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             // 3. 토큰에서 userId, role 꺼내기
             String userId = jwtProvider.getUserId(token);
             String role = jwtProvider.getRole(token);
+
+            MDC.put("userId", userId);
 
             // 4. Spring Security 인증 객체 생성
             UsernamePasswordAuthenticationToken authentication =
