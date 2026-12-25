@@ -68,19 +68,4 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
       @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate,
       Pageable pageable);
 
-  // ── 대시보드 ───────────────────────────────────────────────────────
-
-  @Query("SELECT COUNT(DISTINCT r.organization) FROM Reservation r WHERE YEAR(r.startDate) = :year AND MONTH(r.startDate) = :month AND r.status != '취소'")
-  long countByYearMonth(@Param("year") int year, @Param("month") int month);
-
-  @Query("SELECT r FROM Reservation r WHERE r.startDate = :today AND r.status != '취소'")
-  List<Reservation> findTodayCheckIns(@Param("today") LocalDate today);
-
-  @Query("SELECT SUM(r.people) FROM Reservation r WHERE r.startDate = :today AND r.status != '취소'")
-  Long sumPeopleForToday(@Param("today") LocalDate today);
-
-
-  @Query("SELECT MONTH(r.startDate) as month, COUNT(DISTINCT r.organization) as cnt FROM Reservation r WHERE YEAR(r.startDate) = :year AND r.status != '취소' GROUP BY MONTH(r.startDate)")
-  List<Object[]> countByMonthInYear(@Param("year") int year);
-
 }

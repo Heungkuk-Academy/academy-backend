@@ -19,15 +19,7 @@ public interface SurveyRepository extends JpaRepository<Survey, Long> {
 
     List<Survey> findTop5ByOrderByCreatedAtDesc();
 
-    @Query("""
-            SELECT s FROM Survey s
-            JOIN s.surveyToken t
-            JOIN Reservation r ON r.reservationCode = t.reservationId
-            WHERE r.status != '취소'
-            ORDER BY s.createdAt DESC
-            """)
-    List<Survey> findRecentActiveReservationSurveys(Pageable pageable);
-
+    /** 대시보드용 항목별 평균과 응답 건수. 취소된 예약의 설문은 제외하고, 0점(이용 안함)은 평균에서만 뺀다 */
     @Query("""
             SELECT AVG(CASE WHEN s.staffService BETWEEN 1 AND 5 THEN s.staffService END) as staffService,
                    AVG(CASE WHEN s.cleanliness BETWEEN 1 AND 5 THEN s.cleanliness END) as cleanliness,
