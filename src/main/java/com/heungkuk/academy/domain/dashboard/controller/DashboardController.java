@@ -17,6 +17,7 @@ public class DashboardController {
 
     private final DashboardService dashboardService;
 
+    /** 대시보드 조회 (로그인한 사용자 누구나) */
     @Operation(summary = "대시보드 데이터 조회")
     @GetMapping("/v1/admin/dashboard")
     public ResponseEntity<CommonResponse<DashboardResponse>> getDashboard() {

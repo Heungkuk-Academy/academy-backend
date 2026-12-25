@@ -20,6 +20,7 @@ public interface ClassroomReservationRepository extends JpaRepository<ClassroomR
 
        List<ClassroomReservation> findByReservationIn(List<Reservation> reservations);
 
+       /** 대시보드용 오늘 예약된 강의실 (취소 제외). 예약을 JOIN FETCH로 함께 가져와 추가 쿼리가 없다 */
        @Query("SELECT c FROM ClassroomReservation c JOIN FETCH c.reservation r WHERE c.reservedDate = :today AND r.status != '취소'")
        List<ClassroomReservation> findTodayClassrooms(@Param("today") LocalDate today);
 

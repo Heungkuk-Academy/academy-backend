@@ -1,7 +1,5 @@
 package com.heungkuk.academy.domain.dashboard.dto.response;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
@@ -12,21 +10,19 @@ public class DashboardResponse {
 
     private KpiSection kpi;
     private List<TodayClassroomItem> todayClassrooms;
-    private List<MonthlyItem> monthlyData;
     private SatisfactionSection satisfaction;
-    private List<RecentSurveyItem> recentSurveys;
 
+    /** 상단 '설문 만족도' 카드 */
     @Getter
     @Builder
     public static class KpiSection {
-        private long monthlyReservations;
-        private long monthlyChange;
-        private long todayCheckIn;
-        private long todayPeople;
+        /** 전체 평균 점수 (5점 만점, 응답이 없으면 0) */
         private double surveyScore;
+        /** 응답 건수 */
         private long surveyCount;
     }
 
+    /** 오늘 예약된 강의실 1개 */
     @Getter
     @Builder
     public static class TodayClassroomItem {
@@ -37,13 +33,7 @@ public class DashboardResponse {
         private Integer people;
     }
 
-    @Getter
-    @Builder
-    public static class MonthlyItem {
-        private int month;
-        private long count;
-    }
-
+    /** 설문 항목별 평균 점수 (1~5점, 높을수록 만족, 0이면 응답 없음) */
     @Getter
     @Builder
     public static class SatisfactionSection {
@@ -53,23 +43,5 @@ public class DashboardResponse {
         private double cafeteria;
         private double pricing;
         private long totalCount;
-    }
-
-    @Getter
-    @Builder
-    public static class RecentSurveyItem {
-        private Long id;
-        private String organization;
-        private String customer;
-        private LocalDate startDate;
-        private LocalDate endDate;
-        private String colorCode;
-        private int staffService;
-        private int cleanliness;
-        private int facilities;
-        private int cafeteria;
-        private int pricing;
-        private String revisit;
-        private LocalDateTime createdAt;
     }
 }
